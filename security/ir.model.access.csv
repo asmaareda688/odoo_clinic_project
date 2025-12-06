@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_appointment,access_appointment,model_appointment,,1,1,1,1
+access_doctor,access_doctor,model_doctor,,1,1,1,1
+access_patient,access_patient,model_patient,,1,1,1,1
+access_prescription,access_prescription,model_prescription,,1,1,1,1
+access_prescription_line,access_prescription_line,model_prescription_line,,1,1,1,1
+access_receptionist,access_receptionist,model_receptionist,,1,1,1,1

@@ -1,0 +1,16 @@
+{
+"name":"Clinic Management",
+"author":"Asmaa Reda",
+"category":"",
+"version":"17.0",
+"license":"LGPL-3",
+"depends":['base'],
+"data":["security/ir.model.access.csv",
+        "views/patient_view.xml",
+        "views/doctor_view.xml",
+        "views/prescription_view.xml",
+        "views/appointment_view.xml",
+        "views/receptionist_view.xml",
+        "views/menu_view.xml",
+        "reports/prescription_report.xml"] ,
+    }

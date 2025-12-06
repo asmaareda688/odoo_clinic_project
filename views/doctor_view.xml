@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="Doctor_tree_view" model="ir.ui.view">
+        <field name="name">doctor tree view</field>
+        <field name="model">doctor</field>
+        <field name="arch" type="xml">
+            <tree string="Doctor">
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="specialty"/>
+                <field name="clinic_address"/>
+                <field name="license_number"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="Doctor_form_view" model="ir.ui.view">
+        <field name="name">doctor form view</field>
+        <field name="model">doctor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <button name="action_view_calendar"
+                            type="object"
+                            string="Doctor Calendar"/>
+                    <div class="oe_title">
+                        <label for="name" string="name">
+                            <h1>
+                            <field name="name"/>
+                            </h1>
+                        </label>
+                    </div>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="phone"/>
+                        <field name="specialty"/>
+                    </group>
+                    <group>
+                        <field name="clinic_address"/>
+                        <field name="license_number"/>
+                    </group>
+                    <notebook>
+                        <page string="Appointments">
+                            <field name="appointment_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="appointment_datetime"/>
+                                    <field name="duration"/>
+                                    <field name="state"/>
+                                    <field name="visit_type"/>
+                                    <field name="notes"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="receptionist_tree_view" model="ir.ui.view">
+        <field name="name">receptionist tree view</field>
+        <field name="model">receptionist</field>
+        <field name="arch" type="xml">
+            <tree string="Receptionist">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="gender"/>
+                <field name="shift"/>
+                <field name="desk_number"/>
+                <field name="on_duty"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="receptionist_form_view" model="ir.ui.view">
+        <field name="name">receptionist form view</field>
+        <field name="model">receptionist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for = "name">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </label>
+                    </div>
+                    <group string="Receptionist">
+                        <field name="name"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                        <field name="gender"/>
+                        <field name="shift"/>
+                        <field name="desk_number"/>
+                        <field name="on_duty"/>
+                        <field name="user_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="receptionist_view_kanban" model="ir.ui.view">
+        <field name="name">receptionist.view.kanban</field>
+        <field name="model">receptionist</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="gender"/>
+                <field name="shift"/>
+                <field name="desk_number"/>
+                <field name="on_duty"/>
+                <field name="user_id"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div>
+                                 <field name="email"/>
+                                 <field name="phone"/>
+                                 <field name="gender"/>
+                                 <field name="shift"/>
+                                 <field name="desk_number"/>
+                                 <field name="on_duty"/>
+                                 <field name="user_id"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!--Add an action to open the Kanban view-->
+    <record id="action_receptionist" model="ir.actions.act_window">
+        <field name="name">Receptionist Model</field>
+        <field name="res_model">receptionist</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_id"
+               ref="receptionist_view_kanban"/>
+    </record>
+
+
+
+</odoo>

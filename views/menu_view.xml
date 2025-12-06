@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+            id="clinic_root_menu"
+            name="Clinic Management"
+    />
+
+    <record id="action_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">patient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_doctor" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="res_model">doctor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_appointment" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">appointment</field>
+        <field name="view_mode">tree,form,calendar</field>
+        <field name="view_id" ref="appointment_calendar_view"/>
+    </record>
+
+    <record id="action_prescription" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">prescription</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_receptionist" model="ir.actions.act_window">
+        <field name="name">Receptionist</field>
+        <field name="res_model">receptionist</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+            id="doctors_menu"
+            name="Doctors"
+            parent="clinic_root_menu"
+            action="action_doctor"
+    />
+
+    <menuitem
+            id ="patient_menu"
+            name ="Patients"
+            parent="clinic_root_menu"
+            action="action_patient"
+    />
+    <menuitem
+            id ="appointment_menu"
+            name ="Appointments"
+            parent="clinic_root_menu"
+            action="action_appointment"
+    />
+
+    <menuitem
+            id ="prescription_menu"
+            name ="Prescriptions"
+            parent="clinic_root_menu"
+            action="action_prescription"
+    />
+    <menuitem
+            id ="receptionist_menu"
+            name ="Receptionist"
+            parent="clinic_root_menu"
+            action="action_receptionist"
+    />
+</odoo>
